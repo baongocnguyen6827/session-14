@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÀI LÀM TỔNG HỢP BUSINESS ANALYST - DỰ ÁN FITLIFE FITNESS</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Mermaid JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'neutral',
+        gantt: {
+          titleTopMargin: 25,
+          barHeight: 32,
+          barGap: 10,
+          topPadding: 50,
+          leftPadding: 220,
+          gridLineStartPadding: 35,
+          fontSize: 13,
+          sectionFontSize: 14,
+          numberSectionStyles: 3,
+          axisFormat: '%d/%m',
+          tickInterval: '1week',
+          useWidth: 1050
+        },
+        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+      });
+    });
+  </script>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-accent: #1e3a8a;
+      --brand: #2563eb;
+      --brand-hover: #1d4ed8;
+      --accent: #059669;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header Banner */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 40px;
+    }
+
+    .hero-header h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .hero-header p {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Task Section Card */
+    .task-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 40px;
+      margin-bottom: 48px;
+    }
+
+    /* Task Titles */
+    .task-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      padding-bottom: 16px;
+      border-bottom: 3px solid var(--brand);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .task-badge {
+      background: var(--brand);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 32px;
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--brand);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #475569;
+    }
+
+    ul,
+    ol {
+      margin-bottom: 16px;
+      padding-left: 24px;
+      color: #475569;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: #0f172a;
+    }
+
+    /* Callout & Alert Boxes */
+    .callout {
+      background-color: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+    }
+
+    .callout-success {
+      background-color: #f0fdf4;
+      border-left-color: #16a34a;
+    }
+
+    .callout-warning {
+      background-color: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    .callout-danger {
+      background-color: #fef2f2;
+      border-left-color: #dc2626;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    th {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 14px 16px;
+      border: 1px solid #334155;
+    }
+
+    td {
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* Math Formulas */
+    .math-formula {
+      background-color: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      margin: 12px 0;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    /* Code & ASCII Wireframe */
+    pre,
+    code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    pre.ascii-wireframe {
+      background-color: #0f172a;
+      color: #38bdf8;
+      padding: 24px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      margin: 24px 0;
+      box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+      border: 1px solid #1e293b;
+    }
+
+    code {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* Mermaid Diagrams */
+    .mermaid-container {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mermaid-container .mermaid {
+      width: 100%;
+      min-width: 900px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .mermaid-container .mermaid svg {
+      width: 100% !important;
+      max-width: 1050px !important;
+      height: auto !important;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero-header">
+    <div class="hero-badge">BUSINESS ANALYST ASSIGNMENT</div>
+    <h1>BÀI LÀM TỔNG HỢP BUSINESS ANALYST</h1>
+    <p>Dự án Chuyển đổi số Vận hành & Trải nghiệm Hội viên - Chuỗi Trung tâm FitLife Fitness</p>
+  </header>
+
+  <div class="container">
+
+    <!-- ==================== TASK 1 ==================== -->
+    <section class="task-card" id="task1">
+      <h1 class="task-title">
+        <span class="task-badge">TASK 1</span>
+        TASK 1 – ĐÁNH GIÁ VÀ LỰA CHỌN GIẢI PHÁP
+      </h1>
+
+      <h2>1. TỔNG QUAN VỀ CASE STUDY FITLIFE FITNESS & ĐẶT BÀI TOÁN</h2>
+
+      <h3>1.1. Bối cảnh Doanh nghiệp</h3>
+      <p><strong>FitLife Fitness</strong> là chuỗi trung tâm Gym & Fitness đang trong giai đoạn mở rộng nhanh chóng về
+        số lượng chi nhánh và quy mô hội viên. Với tốc độ phát triển hiện tại, hệ thống quản lý vận hành truyền thống
+        dựa trên sổ sách, Excel và trao đổi thủ công qua ứng dụng tin nhắn đang bộc lộ nhiều bất cập nghiêm trọng.</p>
+
+      <h3>1.2. Pain Points (Điểm nghẽn Vận hành) Hiện tại</h3>
+      <ol>
+        <li><strong>Quản lý Hội viên & Gói tập rời rạc</strong>: Chưa có cơ sở dữ liệu tập trung (Centralized Database),
+          dẫn đến việc sót lượt tập của khách, không kiểm soát được hội viên hết hạn vẫn đi tập, gây thất thoát doanh
+          thu lớn.</li>
+        <li><strong>Tắc nghẽn tại quầy Lễ tân & Điểm danh (Check-in)</strong>: Vào giờ cao điểm (17h - 20h), việc quét
+          mã/đối soát thông tin thủ công mất 2 - 3 phút/khách, gây hàng dài chờ đợi, ảnh hưởng nghiêm trọng đến trải
+          nghiệm khách hàng.</li>
+        <li><strong>Lịch tập Personal Trainer (PT) & Đăng ký Lớp học (Class Booking) trùng lặp</strong>: Việc đặt lịch
+          qua chat/điện thoại dẫn đến xung đột lịch PT, quá tải số lượng người trong một lớp học, thiếu sự minh bạch
+          trong việc tính hoa hồng cho PT.</li>
+        <li><strong>Thiếu Báo cáo Quản trị Real-time</strong>: Ban Giám đốc không có số liệu tức thời về Doanh thu theo
+          ngày/chi nhánh, Tỷ lệ gia hạn (Retention Rate), hay Tải sử dụng thiết bị/lớp học để đưa ra quyết định kinh
+          doanh kịp thời.</li>
+      </ol>
+
+      <h3>1.3. Mục tiêu & Ràng buộc Dự án (Project Constraints)</h3>
+      <ul>
+        <li><strong>Mục tiêu</strong>: Số hóa toàn bộ quy trình vận hành phòng tập (Check-in, Quản lý Hội viên, Đặt lịch
+          PT/Lớp học, Báo cáo Doanh thu & Hoa hồng).</li>
+        <li><strong>Ràng buộc Thời gian (Timeline Constraint)</strong>: Hệ thống phải <strong>Go-live chính thức trong
+            vòng 2 tháng (60 ngày)</strong>.</li>
+        <li><strong>Ràng buộc Ngân sách (Budget Constraint)</strong>: Ngân sách đầu tư tối đa là <strong>200.000.000 VNĐ
+            (200 triệu VNĐ)</strong>.</li>
+      </ul>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>2. PHÂN TÍCH PHƯƠNG ÁN "BUILD" (TỰ PHÁT TRIỂN HỆ THỐNG) THEO KHUNG OTES</h2>
+      <p>Phương án <strong>BUILD</strong> đặt giả định FitLife Fitness tự thuê đội ngũ phát triển phần mềm (hoặc Thuê
+        ngoài Outsource trọn gói) để xây dựng hệ thống phần mềm quản lý phòng Gym theo yêu cầu riêng (Custom
+        Development), bao gồm Web Admin cho Ban quản lý/Lễ tân và Mobile App cho Hội viên & PT.</p>
+
+      <h3>2.1. Operational Feasibility (O - Tính Khả thi Vận hành)</h3>
+      <ul>
+        <li><strong>Mức độ đáp ứng quy trình</strong>: <strong>Khả thi</strong>. Phần mềm được may đo 100% theo quy
+          trình vận hành hiện tại của FitLife Fitness mà không cần thay đổi thói quen làm việc của nhân viên.</li>
+        <li><strong>Thách thức Vận hành</strong>:
+          <ul>
+            <li>Do xây mới hoàn toàn, hệ thống thiếu các <strong>Best Practices</strong> (Quy trình chuẩn hóa tối ưu đã
+              được kiểm chứng từ hàng ngàn phòng gym khác).</li>
+            <li>Yêu cầu xây dựng lại toàn bộ tài liệu hướng dẫn vận hành (SOP), tổ chức các đợt đào tạo nội bộ từ đầu
+              cho Lễ tân, PT, Kế toán và Ban quản lý.</li>
+            <li>Nguy cơ phát sinh nhiều lỗi giao diện/quy trình (UX/UI friction) trong giai đoạn đầu vận hành thực tế.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2.2. Technical Feasibility (T - Tính Khả thi Kỹ thuật)</h3>
+      <ul>
+        <li><strong>Kiến trúc Kỹ thuật Yêu cầu</strong>:
+          <ul>
+            <li>Web Management Console (React/Vue.js) cho Quản lý & Lễ tân.</li>
+            <li>Mobile Application (Flutter/React Native hoặc Native iOS/Android) cho Hội viên & PT.</li>
+            <li>Backend API Services (Node.js/Java/Python) + Cơ sở dữ liệu SQL/NoSQL.</li>
+            <li>Hạ tầng Cloud Server (AWS/GCP/Azure) + Tích hợp IoT (Đầu đọc mã QR/Thẻ từ/Vân tay tại cổng Turnstile).
+            </li>
+          </ul>
+        </li>
+        <li><strong>Mức độ Khả thi Kỹ thuật</strong>: <strong>Trung bình - Rủi ro Cao</strong>.
+          <ul>
+            <li>Việc phát triển mới ứng dụng Mobile chạy mượt mà trên cả 2 hệ điều hành iOS và Android đòi hỏi kỹ năng
+              chuyên môn cao.</li>
+            <li>Yêu cầu bảo mật dữ liệu cá nhân khách hàng (Nghị định 13/2023/NĐ-CP) và bảo mật thanh toán.</li>
+            <li>Gánh nặng kỹ thuật về duy trì hạ tầng (DevOps), cập nhật phiên bản hệ điều hành (iOS/Android updates),
+              vá lỗi bảo mật liên tục sau khi bàn giao.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2.3. Economic Feasibility (E - Tính Khả thi Kinh tế & Tài chính) — <em>TRỌNG TÂM</em></h3>
+      <p>Để tự phát triển một hệ thống quản lý phòng Gym hoàn chỉnh (bao gồm Web Admin + App iOS + App Android), ước
+        tính ngân sách nhân sự và hạ tầng theo đơn giá thị trường IT Việt Nam hiện tại như sau:</p>
+
+      <h4>Bảng ước tính Chi phí Tự Phát triển (BUILD Cost Breakdown):</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng mục nhân sự / Chi phí</th>
+            <th>Đơn giá / Tháng (VNĐ)</th>
+            <th>Thời gian (Tháng)</th>
+            <th>Số lượng</th>
+            <th>Thành tiền (VNĐ)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Senior Project Manager / Business Analyst</strong></td>
+            <td>30.000.000</td>
+            <td>2.5</td>
+            <td>1</td>
+            <td>75.000.000</td>
+          </tr>
+          <tr>
+            <td><strong>2. UI/UX Designer</strong></td>
+            <td>25.000.000</td>
+            <td>1.5</td>
+            <td>1</td>
+            <td>37.500.000</td>
+          </tr>
+          <tr>
+            <td><strong>3. Senior Backend Developer</strong></td>
+            <td>35.000.000</td>
+            <td>3.0</td>
+            <td>1</td>
+            <td>105.000.000</td>
+          </tr>
+          <tr>
+            <td><strong>4. Mobile App Developer (Flutter/React Native)</strong></td>
+            <td>35.000.000</td>
+            <td>3.0</td>
+            <td>1</td>
+            <td>105.000.000</td>
+          </tr>
+          <tr>
+            <td><strong>5. Tester / QA Engineer</strong></td>
+            <td>20.000.000</td>
+            <td>2.0</td>
+            <td>1</td>
+            <td>40.000.000</td>
+          </tr>
+          <tr>
+            <td><strong>6. DevOps / Server Infrastructure Engineer</strong></td>
+            <td>30.000.000</td>
+            <td>0.5</td>
+            <td>1</td>
+            <td>15.000.000</td>
+          </tr>
+          <tr>
+            <td><strong>7. Chi phí Hạ tầng Cloud & Tài khoản Developer</strong></td>
+            <td>Cloud AWS, Apple/Google Developer account, SSL, SMS Gateway setup</td>
+            <td>-</td>
+            <td>-</td>
+            <td>35.000.000</td>
+          </tr>
+          <tr style="background-color: #f1f5f9; font-weight: bold;">
+            <td colspan="4">TỔNG CHI PHÍ PHÁT TRIỂN BAN ĐẦU (CAPEX)</td>
+            <td style="color: #dc2626; font-size: 1.1em;">412.500.000 VNĐ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-danger">
+        <p><strong>So sánh với Ngân sách:</strong></p>
+        <div class="math-formula">Ngân sách BUILD ước tính = 412.500.000 VNĐ</div>
+        <div class="math-formula">Hạn mức Ngân sách FitLife = 200.000.000 VNĐ</div>
+        <div class="math-formula">Chênh lệch (Thiếu hụt) = 412.500.000 - 200.000.000 = 212.500.000 VNĐ (+106.25%)</div>
+        <p style="margin-top: 8px;"><strong>Chi phí Duy trì & Vận hành Hàng năm (OPEX):</strong></p>
+        <ul>
+          <li>Chi phí Server Cloud + Dung lượng bộ nhớ: ~3.000.000 - 5.000.000 VNĐ/tháng (~36 - 60 triệu VNĐ/năm).</li>
+          <li>Chi phí bảo trì, vá lỗi & cập nhật hệ thống (Maintenance 15%/năm): ~60.000.000 VNĐ/năm.</li>
+        </ul>
+        <p><strong>Kết luận Tính Khả thi Kinh tế (Economic Feasibility):</strong> <span
+            style="color: #dc2626; font-weight: 700;">KHÔNG KHẢ THI (UNFEASIBLE)</span>. Chi phí đầu tư ban đầu vượt hơn
+          2 lần hạn mức 200 triệu VNĐ của dự án, chưa kể gánh nặng chi phí vận hành hàng năm cao.</p>
+      </div>
+
+      <h3>2.4. Schedule Feasibility (S - Tính Khả thi Tiến độ & Thời gian) — <em>TRỌNG TÂM</em></h3>
+      <p>Quy trình phát triển phần mềm chuẩn (SDLC - Software Development Life Cycle) cho dự án BUILD được phân bổ theo
+        tiến độ tối thiểu như sau:</p>
+
+      <h4>Bảng Kế hoạch Tiến độ Dự án BUILD (SDLC Timeline):</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Giai đoạn</th>
+            <th>Nội dung công việc</th>
+            <th>Thời gian ước tính</th>
+            <th>Cộng dồn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Giai đoạn 1: Discovery & Requirements</strong></td>
+            <td>Khảo sát quy trình, viết BRD/SRS, chốt Scope</td>
+            <td>3 tuần</td>
+            <td>Tuần 1 - 3</td>
+          </tr>
+          <tr>
+            <td><strong>Giai đoạn 2: UI/UX & Architecture Design</strong></td>
+            <td>Thiết kế Wireframe, UI/UX App & Web, Database Design</td>
+            <td>3 tuần</td>
+            <td>Tuần 4 - 6</td>
+          </tr>
+          <tr>
+            <td><strong>Giai đoạn 3: Core Development</strong></td>
+            <td>Lập trình Backend API, Web Admin, Mobile App (Phase 1)</td>
+            <td>8 tuần</td>
+            <td>Tuần 7 - 14</td>
+          </tr>
+          <tr>
+            <td><strong>Giai đoạn 4: System Integration & QA</strong></td>
+            <td>Tích hợp cổng thanh toán, điểm danh IoT, kiểm thử lỗi</td>
+            <td>4 tuần</td>
+            <td>Tuần 15 - 18</td>
+          </tr>
+          <tr>
+            <td><strong>Giai đoạn 5: UAT, Training & Deployment</strong></td>
+            <td>Kiểm thử chấp nhận (UAT), Đào tạo nhân viên, Go-live</td>
+            <td>2 tuần</td>
+            <td>Tuần 19 - 20</td>
+          </tr>
+          <tr style="background-color: #f1f5f9; font-weight: bold;">
+            <td colspan="2">TỔNG THỜI GIAN HOÀN THÀNH</td>
+            <td style="color: #dc2626;">20 tuần (~5 tháng)</td>
+            <td>5 tháng</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-danger">
+        <p><strong>So sánh với Ràng buộc Tiến độ:</strong></p>
+        <div class="math-formula">Thời gian BUILD thực tế = 20 tuần (~5 tháng)</div>
+        <div class="math-formula">Ràng buộc Go-live FitLife = 8 tuần (2 tháng)</div>
+        <div class="math-formula">Chậm tiến độ = 20 - 8 = 12 tuần (Chậm gấp 2.5 lần so với deadline)</div>
+        <p style="margin-top: 8px;"><strong>Kết luận Tính Khả thi Tiến độ (Schedule Feasibility):</strong> <span
+            style="color: #dc2626; font-weight: 700;">KHÔNG KHẢ THI (UNFEASIBLE)</span>. Không thể rút ngắn thời gian
+          lập trình và kiểm thử từ 5 tháng xuống 2 tháng mà vẫn đảm bảo hệ thống chạy được mà không bị sụp đổ (crash).
+        </p>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>3. PHẢN BIỆN PHƯƠNG ÁN "BUILD" (CRITIQUE & COUNTER-ARGUMENTS)</h2>
+      <p>Tại sao đề xuất <strong>BUILD</strong> là một quyết định mạo hiểm và sai lầm chiến lược đối với FitLife Fitness
+        tại thời điểm này?</p>
+      <ol>
+        <li><strong>Bẫy vỡ Tiến độ (Schedule Compression Breakdown)</strong>:
+          <p>Nếu cố ép tiến độ BUILD trong 2 tháng, dự án chỉ mới hoàn thành xong khâu thiết kế giao diện UI/UX và dựng
+            Backend khung. Sản phẩm khi Go-live sẽ chứa vô số lỗi kỹ thuật (critical bugs), dẫn đến sụp đổ hệ thống ngay
+            ngày khai trương/vận hành, gây bức xúc lớn cho khách hàng.</p>
+        </li>
+        <li><strong>Rủi ro Trượt giá & Chi phí Ẩn (Cost Overruns & Hidden Costs)</strong>:
+          <p>Ngân sách 200 triệu VNĐ chỉ đủ chi trả cho 2 developer trong 2.5 tháng. Dự án chắc chắn sẽ bị phát sinh chi
+            phí khi tuyển dụng nhân sự thiếu, tính năng thay đổi (Scope Creep), hoặc phí thuê hạ tầng máy chủ gia tăng.
+          </p>
+        </li>
+        <li><strong>Chi phí Cơ hội (Opportunity Cost)</strong>:
+          <p>Việc kéo dài thời gian phát triển 5 tháng khiến FitLife Fitness tiếp tục bị thất thoát doanh thu 3-4 tháng
+            tiếp theo do không quản lý được hội viên hết hạn, đồng thời bỏ lỡ cơ hội bứt phá doanh thu trong mùa cao
+            điểm tập luyện.</p>
+        </li>
+        <li><strong>Rủi ro Phụ thuộc Kỹ sư (Key-person Risk) & Gánh nặng Bảo trì</strong>:
+          <p>Khi tự phát triển, FitLife Fitness phải gánh toàn bộ trách nhiệm duy trì đội ngũ IT hoặc phụ thuộc hoàn
+            toàn vào đơn vị Outsource. Nếu nhân sự nghỉ việc, việc tiếp quản mã nguồn (codebase) cực kỳ phức tạp và tốn
+            kém.</p>
+        </li>
+      </ol>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>4. ĐỀ XUẤT GIẢI PHÁP THAY THẾ: BUY SaaS & INTEGRATE (HYBRID)</h2>
+      <p>Để giải quyết triệt để bài toán: <strong>Go-live trong 2 tháng</strong> và <strong>Ngân sách tối đa 200 triệu
+          VNĐ</strong>, chúng ta phân tích 2 giải pháp khả thi hơn.</p>
+
+      <h3>4.1. Phương án BUY SaaS (Mua bản quyền phần mềm Gym chuyên dụng)</h3>
+      <p>Sử dụng các nền tảng SaaS quản lý phòng Gym/Fitness hàng đầu tại Việt Nam (như GymMaster, TimeSOFT,
+        FitPOS/NextPay, v.v.).</p>
+      <ul>
+        <li><strong>Phân tích Kinh tế (E)</strong>:
+          <ul>
+            <li>Chi phí khởi tạo & đào tạo ban đầu (Setup fee): ~15.000.000 - 25.000.000 VNĐ.</li>
+            <li>Phí thuê bao hàng năm (Subscription fee): ~25.000.000 - 35.000.000 VNĐ/năm cho 2-3 chi nhánh.</li>
+            <li><strong>Tổng chi phí Năm 1</strong>: <strong>~40.000.000 - 60.000.000 VNĐ</strong> (Chỉ chiếm
+              <strong>20% - 30%</strong> ngân sách cho phép).</li>
+          </ul>
+        </li>
+        <li><strong>Phân tích Tiến độ (S)</strong>:
+          <ul>
+            <li>Cấu hình hệ thống + Nhập dữ liệu hội viên hiện có + Đào tạo nhân sự: <strong>2 - 3 tuần</strong>.</li>
+            <li>Rất an toàn đối với hạn mức 2 tháng.</li>
+          </ul>
+        </li>
+        <li><strong>Đánh giá</strong>: Rất tốt về Chi phí và Tiến độ. Tuy nhiên, điểm hạn chế là <strong>không tạo được
+            dấu ấn thương hiệu riêng</strong> (Khách hàng không có ứng dụng di động nhận diện thương hiệu FitLife
+          Fitness mà phải dùng ứng dụng chung của Nhà cung cấp hoặc dùng Web).</li>
+      </ul>
+
+      <h3>4.2. Phương án INTEGRATE / HYBRID (SaaS Core + Zalo Mini App) — <em>ĐỀ XUẤT TỐI ƯU NHẤT</em></h3>
+      <p><strong>Mô hình Kiến trúc Giải pháp Hybrid:</strong></p>
+      <ol>
+        <li><strong>Lớp Vận hành Nòng cốt (Core Engine)</strong>: Thuê phần mềm SaaS chuyên nghiệp (GymMaster / TimeSOFT
+          API) làm nền tảng xử lý Backend, Quản lý Hội viên, Điểm danh Lễ tân, Quản lý Doanh thu & Báo cáo Ban Giám đốc.
+        </li>
+        <li><strong>Lớp Trải nghiệm Hội viên (Front-end Experience)</strong>: Xây dựng <strong>Zalo Mini App thương hiệu
+            FitLife Fitness</strong> kết nối trực tiếp với SaaS Core qua cổng API Open RESTful.
+          <ul>
+            <li>Hội viên mở ứng dụng Zalo (vốn đã cài sẵn trên 98% điện thoại tại Việt Nam) -> Vào Mini App "FitLife
+              Fitness".</li>
+            <li>Tính năng: Xem thời hạn thẻ tập, Đặt lịch tập PT / Lớp học, Nhận nhắc nhở lịch tập qua Zalo Notification
+              Service (ZNS), Quét mã QR check-in cửa tự động, Thanh toán/Gia hạn qua MoMo/VNPAY.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="callout callout-success">
+        <h4>Phân tích OTES cho Phương án INTEGRATE (Hybrid):</h4>
+        <ul>
+          <li><strong>Operational (O)</strong>: <strong>Rất Khả thi</strong>. Nội bộ dùng giao diện SaaS chuẩn hóa dễ
+            thao tác; Hội viên không cần tải app mới (tránh rào cản cài đặt), thao tác mượt mà ngay trên Zalo.</li>
+          <li><strong>Technical (T)</strong>: <strong>Rất Khả thi</strong>. Tận dụng 100% độ ổn định và bảo mật của SaaS
+            Core. Zalo Mini App được xây dựng bằng SDK chuẩn của Zalo, thời gian kiểm duyệt và phát hành cực nhanh.</li>
+          <li><strong>Economic (E)</strong>:
+            <ul>
+              <li>Chi phí Bản quyền SaaS Core (Năm 1 + Khởi tạo): <strong>45.000.000 VNĐ</strong>.</li>
+              <li>Chi phí Thiết kế & Lập trình Zalo Mini App (Outsource/Agency): <strong>85.000.000 VNĐ</strong>.</li>
+              <li>Chi phí Tích hợp Cổng thanh toán (VNPAY/MoMo) & ZNS Notification: <strong>20.000.000 VNĐ</strong>.
+              </li>
+              <li>Chi phí Dự phòng (Contingency 10%): <strong>15.000.000 VNĐ</strong>.</li>
+              <li><strong>TỔNG CHI PHÍ ĐẦU TƯ</strong>: <strong style="color: #16a34a; font-size: 1.1em;">165.000.000
+                  VNĐ</strong> (Tiết kiệm <strong>35.000.000 VNĐ</strong> so với ngân sách 200M).</li>
+            </ul>
+          </li>
+          <li><strong>Schedule (S)</strong>:
+            <ul>
+              <li>Tuần 1 - 2: Đăng ký & Triển khai SaaS Core cho Lễ tân/Quản lý + Chuẩn hóa dữ liệu.</li>
+              <li>Tuần 3 - 6: Thiết kế UI/UX & Lập trình Zalo Mini App kết nối API SaaS Core.</li>
+              <li>Tuần 7: Kiểm thử liên thông (Integration Test) & Đào tạo toàn hệ thống.</li>
+              <li>Tuần 8: <strong>Go-live chính thức toàn hệ thống</strong> (Đúng hạn 2 tháng).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>5. MA TRẬN SO SÁNH PHƯƠNG ÁN (DECISION MATRIX)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí Đánh giá</th>
+            <th>Phương án BUILD (Tự phát triển)</th>
+            <th>Phương án BUY SaaS (Mua thuần túy)</th>
+            <th>Phương án INTEGRATE (Hybrid Zalo Mini App) <strong>[ĐỀ XUẤT]</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tính Khả thi Vận hành (O)</strong></td>
+            <td>Trung bình (Tự mò mẫm quy trình)</td>
+            <td>Cao (Sử dụng Best Practice sẵn có)</td>
+            <td><strong style="color: #16a34a;">Rất Cao</strong> (Vận hành chuẩn + Trải nghiệm Zalo mượt)</td>
+          </tr>
+          <tr>
+            <td><strong>Tính Khả thi Kỹ thuật (T)</strong></td>
+            <td>Rủi ro Cao (Rủi ro lỗi, tự gánh bảo trì)</td>
+            <td>Rất Cao (Vendor chịu trách nhiệm Kỹ thuật)</td>
+            <td><strong style="color: #16a34a;">Cao</strong> (SaaS Core ổn định + API Zalo chuẩn)</td>
+          </tr>
+          <tr>
+            <td><strong>Chi phí Đầu tư Ban đầu (CAPEX)</strong></td>
+            <td>❌ <strong style="color: #dc2626;">412.500.000 VNĐ</strong> <em>(Vượt 106%)</em></td>
+            <td>✅ <strong style="color: #16a34a;">40.000.000 VNĐ</strong> <em>(Tiết kiệm 80%)</em></td>
+            <td>✅ <strong style="color: #16a34a;">165.000.000 VNĐ</strong> <em>(Trong hạn mức 200M)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Tiến độ Triển khai (Schedule)</strong></td>
+            <td>❌ <strong style="color: #dc2626;">20 tuần (~5 tháng)</strong> <em>(Trễ 3 tháng)</em></td>
+            <td>✅ <strong style="color: #16a34a;">2 - 3 tuần</strong> <em>(Go-live sớm)</em></td>
+            <td>✅ <strong style="color: #16a34a;">7 - 8 tuần</strong> <em>(Go-live đúng hạn 2 tháng)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Nhận diện Thương hiệu riêng</strong></td>
+            <td>Rất Cao (App riêng trên Store)</td>
+            <td>Thấp (Dùng chung App của Vendor)</td>
+            <td><strong>Cao</strong> (Có Mini App thương hiệu riêng trên Zalo)</td>
+          </tr>
+          <tr>
+            <td><strong>Rào cản Tiếp cận Khách hàng</strong></td>
+            <td>Cao (Khách ngại tải thêm App)</td>
+            <td>Cao (Khách ngại tải App ngoài)</td>
+            <td><strong style="color: #16a34a;">Rất Thấp</strong> (Dùng trực tiếp trên Zalo)</td>
+          </tr>
+          <tr>
+            <td><strong>Bảo trì & Nâng cấp lâu dài</strong></td>
+            <td>Tốn kém (~60M/năm)</td>
+            <td>Rất thấp (Nằm trong phí thuê bao)</td>
+            <td>Thấp (SaaS lo Core, Mini App ít phải sửa)</td>
+          </tr>
+          <tr style="background-color: #f1f5f9; font-weight: bold;">
+            <td>KẾT LUẬN ĐÁNH GIÁ</td>
+            <td>❌ <span style="color: #dc2626;">BẤT KHẢ THI</span></td>
+            <td>⚠️ <span style="color: #d97706;">KHẢ THI NHƯNG THIẾU TỰ CHỦ</span></td>
+            <td>⭐ <span style="color: #16a34a;">GIẢI PHÁP TỐI ƯU NHẤT</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>6. KẾT LUẬN & KẾ HOẠCH HÀNH ĐỘNG (RECOMMENDATION & NEXT STEPS)</h2>
+
+      <h3>6.1. Khuyến nghị cho Ban Giám Đốc FitLife Fitness</h3>
+      <ol>
+        <li><strong>Hủy bỏ hoàn toàn định hướng BUILD (Tự phát triển)</strong> do vi phạm nghiêm trọng cả 2 điều kiện
+          tiên quyết: Ngân sách (vượt 106%) và Tiến độ (trễ 3 tháng).</li>
+        <li><strong>Phê duyệt phương án INTEGRATE (Hybrid)</strong>: Lựa chọn một Nhà cung cấp SaaS Gym hàng đầu tại
+          Việt Nam có cổng API mở, kết hợp phát triển Zalo Mini App thương hiệu FitLife Fitness.</li>
+      </ol>
+
+      <h3>6.2. Lộ trình Triển khai Chi tiết trong 8 Tuần (Roadmap 60 Ngày)</h3>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          gantt
+          title LỘ TRÌNH TRIỂN KHAI PHƯƠNG ÁN INTEGRATE (8 TUẦN)
+          dateFormat YYYY-MM-DD
+          axisFormat %d/%m
+          tickInterval 1week
+          section Giai đoạn 1: SaaS Core
+          Lựa chọn Vendor & Ký hợp đồng SaaS :a1, 2026-09-01, 7d
+          Chuẩn hóa Dữ liệu & Đào tạo Lễ tân :a2, after a1, 7d
+          section Giai đoạn 2: Zalo Mini App
+          Thiết kế UI/UX Zalo Mini App :b1, 2026-09-08, 10d
+          Lập trình Mini App & Tích hợp API SaaS :b2, after b1, 14d
+          Tích hợp Cổng thanh toán & ZNS :b3, after b2, 7d
+          section Giai đoạn 3: Golive
+          Kiểm thử UAT & Đào tạo PT/Hội viên :c1, after b3, 7d
+          Go-live Chính thức Toàn Hệ thống :c2, after c1, 3d
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Tuần 1 - Tuần 2</strong>:
+          <ul>
+            <li>Đánh giá & chốt Hợp đồng với Nhà cung cấp SaaS (GymMaster/TimeSOFT).</li>
+            <li>Khởi tạo hệ thống SaaS Cloud, nhập dữ liệu hội viên cũ, lắp đặt thiết bị điểm danh tại phòng tập.</li>
+          </ul>
+        </li>
+        <li><strong>Tuần 3 - Tuần 5</strong>:
+          <ul>
+            <li>Thiết kế UI/UX Zalo Mini App theo nhận diện thương hiệu FitLife Fitness.</li>
+            <li>Lập trình Zalo Mini App & Đăng ký tài khoản Zalo Official Account (ZOA) Doanh nghiệp.</li>
+          </ul>
+        </li>
+        <li><strong>Tuần 6</strong>:
+          <ul>
+            <li>Kết nối API Zalo Mini App với Backend SaaS Core (Lịch tập, Thẻ hội viên, Mã QR).</li>
+            <li>Tích hợp cổng thanh toán MoMo/VNPAY và dịch vụ tin nhắn ZNS.</li>
+          </ul>
+        </li>
+        <li><strong>Tuần 7</strong>:
+          <ul>
+            <li>Tiến hành kiểm thử toàn trình (End-to-End Testing) & UAT với 50 hội viên thân thiết (Pilot).</li>
+            <li>Đào tạo đội ngũ PT và Lễ tân cách vận hành và hỗ trợ khách hàng dùng Mini App.</li>
+          </ul>
+        </li>
+        <li><strong>Tuần 8</strong>:
+          <ul>
+            <li>Truyền thông khai trương tính năng mới trên Zalo Mini App.</li>
+            <li><strong>Chính thức Go-live 100% trên toàn bộ chuỗi FitLife Fitness</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== TASK 2 ==================== -->
+    <section class="task-card" id="task2">
+      <h1 class="task-title">
+        <span class="task-badge">TASK 2</span>
+        TASK 2 – ƯU TIÊN HÓA YÊU CẦU BẰNG MOSCOW
+      </h1>
+
+      <h2>1. PHƯƠNG PHÁP LUẬN MoSCoW TRONG BỐI CẢNH DỰ ÁN MVP (2 THÁNG, NGÂN SÁCH 200M VNĐ)</h2>
+
+      <h3>1.1. Khái niệm & Nguyên tắc Phân loại MoSCoW</h3>
+      <p>Mô hình <strong>MoSCoW</strong> là công cụ quản lý phạm vi (Scope Management) giúp Business Analyst và Ban Quản
+        Lý dự án ưu tiên các yêu cầu phần mềm trong điều kiện ràng buộc ngặt nghèo về thời gian (<strong>2
+          tháng</strong>) và ngân sách (<strong>200 triệu VNĐ</strong>).</p>
+
+      <ul>
+        <li><strong>Must Have (M - Bắt buộc phải có)</strong>: Các tính năng cốt lõi không thể thiếu. Nếu thiếu dù chỉ 1
+          tính năng Must Have, hệ thống <strong>KHÔNG THỂ GO-LIVE</strong>.</li>
+        <li><strong>Should Have (S - Nên có)</strong>: Các tính năng quan trọng gia tăng giá trị cao. Nếu thiếu, hệ
+          thống vẫn vận hành được nhờ có <strong>Quy trình thủ công thay thế tạm thời (Workaround)</strong>.</li>
+        <li><strong>Could Have (C - Có thể có)</strong>: Các tính năng nhỏ bổ trợ trải nghiệm khách hàng (Nice-to-have).
+          Chỉ thực hiện nếu còn dư thời gian/ngân sách.</li>
+        <li><strong>Won't Have (W - Chưa làm lần này)</strong>: Các tính năng nâng cao hoặc phức tạp. <strong>Hoàn toàn
+            loại bỏ khỏi phạm vi MVP</strong> để đảm bảo deadline 2 tháng, hẹn phát triển ở các Phase tiếp theo.</li>
+      </ul>
+
+      <h3>1.2. Bộ Câu hỏi Kiểm chứng MoSCoW (Verification Questions)</h3>
+      <p>Để loại bỏ tính chủ quan khi phân loại yêu cầu, Business Analyst áp dụng 4 câu hỏi kiểm chứng chuẩn hóa sau:
+      </p>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          flowchart TD
+          Q1{"Q1: Không có tính năng này, hệ thống có thể Go-live không?"}
+          Q1 -- "KHÔNG (Sụp đổ vận hành)" --> MUST["MUST HAVE"]
+          Q1 -- "CÓ (Vẫn chạy được)" --> Q2{"Q2: Có quy trình thủ công thay thế (Workaround) không?"}
+          Q2 -- "CÓ (Chấp nhận được)" --> SHOULD["SHOULD HAVE"]
+          Q2 -- "KHÔNG/Dễ làm" --> Q3{"Q3: Chi phí & Nỗ lực triển khai như thế nào?"}
+          Q3 -- "Thấp/Rất dễ" --> COULD["COULD HAVE"]
+          Q3 -- "Phức tạp/Vượt 2 tháng" --> WONT["WON'T HAVE (Phase 2)"]
+        </div>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>2. PHÂN LOẠI CHI TIẾT 4 YÊU CẦU CỐT LÕI CỦA FITLIFE FITNESS</h2>
+
+      <h3>YÊU CẦU 1: QUẢN LÝ HỘI VIÊN & ĐIỂM DANH QUA MÃ QR (QR CODE CHECK-IN)</h3>
+      <p><strong>Phân loại MoSCoW:</strong> <span style="color: #dc2626; font-weight: 800;">MUST HAVE</span> (Bắt buộc
+        phải có)</p>
+      <h4>Mô tả Yêu cầu:</h4>
+      <ul>
+        <li>Tích hợp tính năng hiển thị mã QR động trên Zalo Mini App của hội viên.</li>
+        <li>Lễ tân/Cổng kiểm soát tự động quét mã QR để ghi nhận lượt tập, hệ thống tự động kiểm tra thời hạn gói tập và
+          hiển thị trạng thái (Hợp lệ / Hết hạn / Khác chi nhánh).</li>
+      </ul>
+      <h4>Giải thích bằng Câu hỏi Kiểm chứng (Verification Analysis):</h4>
+      <ol>
+        <li><em>Nếu ngày Go-live thiếu tính năng quét mã QR Check-in, hệ thống FitLife Fitness có vận hành được
+            không?</em>
+          <br><strong>Trả lời</strong>: <strong>KHÔNG THỂ</strong>. Pain point số 1 của FitLife là tắc nghẽn quầy lễ tân
+          giờ cao điểm và thất thoát doanh thu do hội viên hết hạn vẫn đi tập. Nếu không có Check-in QR tự động, dự án
+          chuyển đổi số thất bại ngay từ ngày đầu.
+        </li>
+        <li><em>Có phương án thủ công nào thay thế hoàn hảo cho Check-in QR không?</em>
+          <br><strong>Trả lời</strong>: <strong>KHÔNG</strong>. Phương án đọc tên/tra sổ sách thủ công chính là nguyên
+          nhân gây ra điểm nghẽn hiện tại.
+        </li>
+        <li><em>Đánh giá tính khả thi trong MVP 2 tháng</em>:
+          <br>Tích hợp QR Code trên Zalo Mini App và kết nối API Check-in với SaaS Core có độ phức tạp kỹ thuật trung
+          bình, hoàn toàn triển khai xong trong <strong>2 tuần</strong>.
+        </li>
+      </ol>
+      <div class="math-formula">⇒ Kết luận: Bắt buộc đóng gói vào MVP Phase 1 (MUST HAVE).</div>
+
+      <hr style="margin: 24px 0; border: 0; border-top: 1px dashed var(--border-color);">
+
+      <h3>YÊU CẦU 2: ĐẶT LỊCH PERSONAL TRAINER (PT) & ĐĂNG KÝ LỚP HỌC (CLASS BOOKING)</h3>
+      <p><strong>Phân loại MoSCoW:</strong> <span style="color: #dc2626; font-weight: 800;">MUST HAVE</span> (Bắt buộc
+        phải có)</p>
+      <h4>Mô tả Yêu cầu:</h4>
+      <ul>
+        <li>Hội viên có thể xem lịch làm việc trống của PT, chủ động đặt lịch tập 1-1 hoặc đăng ký suất tham gia các lớp
+          tập nhóm (Yoga, Zumba, Spinning) trên Zalo Mini App.</li>
+        <li>Đồng bộ lịch tự động về máy Lễ tân và ứng dụng của PT để tránh xung đột lịch hoặc quá tải phòng tập.</li>
+      </ul>
+      <h4>Giải thích bằng Câu hỏi Kiểm chứng (Verification Analysis):</h4>
+      <ol>
+        <li><em>Nếu thiếu tính năng Đặt lịch PT & Lớp học, phòng tập có gặp sự cố vận hành không?</em>
+          <br><strong>Trả lời</strong>: <strong>CÓ (Rất nghiêm trọng)</strong>. Xung đột lịch tập của PT và lớp học quá
+          tải số lượng người là nỗ lực chuyển đổi số cốt lõi thứ 2. Thiếu tính năng này, tình trạng hội viên khiếu nại
+          do trùng lịch PT sẽ tiếp diễn.
+        </li>
+        <li><em>Có thể phát triển phiên bản rút gọn (Lean Version) cho MVP 2 tháng không?</em>
+          <br><strong>Trả lời</strong>: <strong>CÓ</strong>. Chỉ cần xây dựng luồng Đặt lịch theo khung giờ cố định
+          (Fixed Slots), bỏ qua các logic hủy lịch phức tạp trong Phase 1. Thời gian phát triển ước tính <strong>3
+            tuần</strong>.
+        </li>
+        <li><em>Tác động đến Doanh thu</em>:
+          <br>Giúp tối ưu hóa năng suất dạy của PT và gia tăng tỷ lệ hài lòng của hội viên cao cấp.
+        </li>
+      </ol>
+      <div class="math-formula">⇒ Kết luận: Bắt buộc đóng gói vào MVP Phase 1 (MUST HAVE).</div>
+
+      <hr style="margin: 24px 0; border: 0; border-top: 1px dashed var(--border-color);">
+
+      <h3>YÊU CẦU 3: GIA HẠN GÓI TẬP & THANH TOÁN TRỰC TUYẾN (ONLINE PAYMENT & RENEWAL)</h3>
+      <p><strong>Phân loại MoSCoW:</strong> <span style="color: #d97706; font-weight: 800;">SHOULD HAVE</span> (Nên có)
+      </p>
+      <h4>Mô tả Yêu cầu:</h4>
+      <ul>
+        <li>Cho phép hội viên xem thông tin gói tập hiện tại, nhận thông báo tự động (ZNS) khi sắp hết hạn và thực hiện
+          thanh toán gia hạn trực tuyến qua MoMo/VNPAY/ZaloPay.</li>
+      </ul>
+      <h4>Giải thích bằng Câu hỏi Kiểm chứng (Verification Analysis):</h4>
+      <ol>
+        <li><em>Nếu tính năng Thanh toán Trực tuyến bị chậm 1-2 tuần chưa kịp Go-live, hệ thống có bị dừng hoạt động
+            không?</em>
+          <br><strong>Trả lời</strong>: <strong>KHÔNG</strong>. Hội viên vẫn có thể gia hạn bằng cách thanh toán tiền
+          mặt, quẹt thẻ POS hoặc chuyển khoản ngân hàng trực tiếp tại quầy Lễ tân.
+        </li>
+        <li><em>Có quy trình thay thế tạm thời (Workaround) không?</em>
+          <br><strong>Trả lời</strong>: <strong>CÓ</strong>. Lễ tân gia hạn thủ công trên phần mềm SaaS Core sau khi
+          nhận tiền/chuyển khoản của khách.
+        </li>
+        <li><em>Tại sao phân loại là SHOULD HAVE chứ không phải COULD HAVE?</em>
+          <br>Vì tính năng này trực tiếp thúc đẩy Dòng tiền (Cash Flow) và Tỷ lệ giữ chân khách hàng (Retention Rate).
+          Đây là tính năng ưu tiên số 1 ngay sau khi hoàn thành các tính năng Must Have.
+        </li>
+      </ol>
+      <div class="math-formula">⇒ Kết luận: Nên có trong MVP, triển khai ngay sau khi chốt xong Must Have (SHOULD HAVE).
+      </div>
+
+      <hr style="margin: 24px 0; border: 0; border-top: 1px dashed var(--border-color);">
+
+      <h3>YÊU CẦU 4: AI GỢI Ý BÀI TẬP/DINH DƯỠNG & ĐỒNG BỘ THIẾT BỊ ĐEO THÔNG MINH (SMARTWATCH SYNC)</h3>
+      <p><strong>Phân loại MoSCoW:</strong> <span style="color: #64748b; font-weight: 800;">WON'T HAVE</span> (Chưa làm
+        trong đợt này / Hẹn Phase 2)</p>
+      <h4>Mô tả Yêu cầu:</h4>
+      <ul>
+        <li>Thu thập dữ liệu chỉ số cơ thể (InBody), kết nối dữ liệu nhịp tim/calo từ Apple Watch, Garmin, Fitbit và sử
+          dụng thuật toán AI để gợi ý lộ trình tập luyện & thực đơn ăn uống cá nhân hóa.</li>
+      </ul>
+      <h4>Giải thích bằng Câu hỏi Kiểm chứng (Verification Analysis):</h4>
+      <ol>
+        <li><em>Không có AI gợi ý bài tập & Kết nối Smartwatch, FitLife Fitness có vận hành phòng gym bình thường được
+            không?</em>
+          <br><strong>Trả lời</strong>: <strong>HOÀN TOÀN BÌNH THƯỜNG</strong>. Đây là tính năng giá trị gia tăng cao
+          cấp (Advanced Value-added Feature), không ảnh hưởng đến vận hành cơ bản.
+        </li>
+        <li><em>Rủi ro về Thời gian & Ngân sách nếu cố đưa vào MVP 2 tháng:</em>
+          <br><strong>Rất Cao</strong>. Việc nghiên cứu thuật toán AI, tích hợp HealthKit/Google Fit SDK đòi hỏi đội ngũ
+          chuyên gia dữ liệu (Data Scientist/AI Engineer) với chi phí tối thiểu >150 triệu VNĐ và thời gian nghiên cứu
+          3-4 tháng. Đưa tính năng này vào sẽ làm <strong>vỡ toàn bộ ngân sách 200 triệu VNĐ và trễ deadline 2
+            tháng</strong>.
+        </li>
+      </ol>
+      <div class="math-formula">⇒ Kết luận: Loại bỏ hoàn toàn khỏi phạm vi MVP, đưa vào Backlog cho Phase 2 năm sau
+        (WON'T HAVE).</div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>3. BẢNG TỔNG HỢP MA TRẬN PHÂN LOẠI MoSCoW CHO DỰ ÁN MVP FITLIFE FITNESS</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nhóm MoSCoW</th>
+            <th>Tính năng Yêu cầu</th>
+            <th>Lý do & Quy trình Thay thế (Workaround)</th>
+            <th>Ước tính Nỗ lực (Effort)</th>
+            <th>Hạn mức Timeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: #dc2626;">MUST HAVE</strong> <em>(Bắt buộc)</em></td>
+            <td><strong>1. Check-in mã QR qua Zalo Mini App</strong></td>
+            <td>Không có phương án thay thế. Cốt lõi để giải quyết tắc nghẽn quầy lễ tân & thất thoát doanh thu.</td>
+            <td>2 tuần lập trình</td>
+            <td>Tuần 1 - Tuần 3</td>
+          </tr>
+          <tr>
+            <td><strong style="color: #dc2626;">MUST HAVE</strong> <em>(Bắt buộc)</em></td>
+            <td><strong>2. Đặt lịch PT 1-1 & Đăng ký Lớp học</strong></td>
+            <td>Cốt lõi để giải quyết xung đột lịch PT và quá tải phòng tập. Cần thiết cho trải nghiệm dịch vụ.</td>
+            <td>3 tuần lập trình</td>
+            <td>Tuần 3 - Tuần 6</td>
+          </tr>
+          <tr>
+            <td><strong style="color: #d97706;">SHOULD HAVE</strong> <em>(Nên có)</em></td>
+            <td><strong>3. Thanh toán Trực tuyến & Gia hạn Gói</strong></td>
+            <td>Nếu chậm tiến độ, khách vẫn có thể thanh toán/chuyển khoản tại quầy Lễ tân (Workaround khả thi).</td>
+            <td>1.5 tuần tích hợp</td>
+            <td>Tuần 6 - Tuần 7</td>
+          </tr>
+          <tr>
+            <td><strong style="color: #2563eb;">COULD HAVE</strong> <em>(Có thể có)</em></td>
+            <td><strong>4A. Đánh giá & Chấm điểm sao PT</strong></td>
+            <td>Tính năng phụ gia tăng trải nghiệm. Chỉ làm nếu còn dư thời gian testing ở Tuần 7.</td>
+            <td>0.5 tuần lập trình</td>
+            <td>Tuần 7 (Dự phòng)</td>
+          </tr>
+          <tr>
+            <td><strong style="color: #64748b;">WON'T HAVE</strong> <em>(Chưa làm)</em></td>
+            <td><strong>4B. AI Gợi ý Lịch tập & Đồng bộ Smartwatch</strong></td>
+            <td>Kỹ thuật quá phức tạp, chi phí cao (>150M), gây vỡ ngân sách 200M và deadline 2 tháng.</td>
+            <td>>12 tuần nghiên cứu</td>
+            <td>Hoãn sang Phase 2</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>4. CAM KẾT QUẢN LÝ PHẠM VI (SCOPE MANAGEMENT COMMITMENT)</h2>
+      <ol>
+        <li><strong>Đảm bảo 100% nguồn lực</strong> tập trung hoàn thành các tính năng <strong>MUST HAVE</strong> trong
+          6 tuần đầu tiên.</li>
+        <li><strong>Không bổ sung thêm bất kỳ tính năng mới nào (No Scope Creep)</strong> ngoài bảng MoSCoW đã phê duyệt
+          trong suốt 60 ngày triển khai.</li>
+        <li>Nếu xảy ra rủi ro chậm tiến độ ở Tuần 6, tính năng <strong>SHOULD HAVE</strong> (Thanh toán online) sẽ được
+          lùi lại 1 tuần sau Go-live mà không làm ảnh hưởng đến ngày ra mắt chính thức của hệ thống.</li>
+      </ol>
+    </section>
+
+    <!-- ==================== TASK 3 ==================== -->
+    <section class="task-card" id="task3">
+      <h1 class="task-title">
+        <span class="task-badge">TASK 3</span>
+        TASK 3 – TÁI THIẾT KẾ QUY TRÌNH BẰNG ECRS
+      </h1>
+
+      <h2>1. TỔNG QUAN VỀ QUY TRÌNH TO-BE ĐẶT LỊCH PT</h2>
+
+      <h3>1.1. Bối cảnh Quy trình As-Is (Thủ công Hiện tại)</h3>
+      <p>Hiện tại tại FitLife Fitness, việc đặt lịch tập với Personal Trainer (PT) được thực hiện hoàn toàn thủ công qua
+        các kênh rời rạc (gọi điện, nhắn tin Zalo cá nhân giữa hội viên và PT, hoặc đăng ký tại quầy lễ tân).</p>
+      <ul>
+        <li><strong>Nhược điểm</strong>: Lễ tân/PT mất thời gian tra cứu sổ sách, dễ xảy ra tình trạng <strong>trùng
+            lịch tập (Double-booking)</strong>, không kiểm soát được số buổi tập còn lại trong gói, và hội viên hay quên
+          lịch tập gây lãng phí nguồn lực PT.</li>
+      </ul>
+
+      <h3>1.2. Mục tiêu Quy trình To-Be (Tự động hóa qua Zalo Mini App)</h3>
+      <p>Chuyển đổi 100% việc đặt lịch PT sang hình thức tự phục vụ (Self-service) trên Zalo Mini App thương hiệu
+        FitLife Fitness.</p>
+      <ul>
+        <li><strong>Kết quả đạt được</strong>: Khách hàng chủ động xem lịch trống của PT, tự chọn slot và chốt lịch
+          trong vòng 30 giây. Hệ thống tự động kiểm tra điều kiện gói tập, chống trùng lịch tuyệt đối và gửi thông báo
+          nhắc nhở tự động.</li>
+      </ul>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>2. PHÂN TÍCH CẢI TIẾN QUY TRÌNH THEO PHƯƠNG PHÁP ECRS</h2>
+      <p>Phương pháp <strong>ECRS</strong> (Eliminate - Combine - Rearrange - Simplify) được áp dụng để tái cấu trúc
+        toàn bộ quy trình đặt lịch PT:</p>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          mindmap
+          root((CẢI TIẾN ECRS))
+          Eliminate - Loại bỏ
+          Loại bỏ gọi điện/chat Zalo thủ công
+          Loại bỏ ghi chép sổ sách Excel
+          Loại bỏ Lễ tân làm trung gian
+          Combine - Tích hợp
+          Gộp xem lịch trống & số buổi còn lại
+          Gộp trừ lượt tập & phát thông báo tự động
+          Rearrange - Tái cấu trúc
+          Khách tự chọn slot trước
+          Hệ thống kiểm tra & duyệt tự động
+          Simplify - Đơn giản hóa
+          Đặt lịch trong 3 thao tác đơn giản
+          Hủy/đổi lịch tự động trước 2 tiếng SLA
+        </div>
+      </div>
+
+      <h3>2.1. E - Eliminate (Loại bỏ)</h3>
+      <ul>
+        <li><strong>Loại bỏ bước liên lạc thủ công</strong>: Hội viên không cần nhắn tin hay gọi điện cho PT/Lễ tân để
+          hỏi <em>"Giờ này PT có rảnh không?"</em>.</li>
+        <li><strong>Loại bỏ vai trò trung gian của Lễ tân</strong>: Lễ tân không phải làm nhiệm vụ nghe điện thoại, tra
+          sổ và chốt lịch hộ.</li>
+        <li><strong>Loại bỏ rủi ro sai sót sổ sách</strong>: Loại bỏ việc ghi tay số buổi tập đã dùng, loại bỏ nguy cơ
+          quên trừ buổi tập.</li>
+      </ul>
+
+      <h3>2.2. C - Combine (Tích hợp / Kết hợp)</h3>
+      <ul>
+        <li><strong>Kết hợp tra cứu & hiển thị Real-time</strong>: Gộp việc tra cứu thông tin PT, xem khung giờ rảnh
+          (Real-time slots) và kiểm tra số buổi tập còn lại vào một màn hình duy nhất trên Zalo Mini App.</li>
+        <li><strong>Tích hợp xử lý tự động</strong>: Kết hợp việc xác nhận đặt lịch với tự động trừ 01 buổi tập trong
+          gói và phát thông báo ZNS/Push Notification ngay lập tức.</li>
+      </ul>
+
+      <h3>2.3. R - Rearrange (Tái cấu trúc / Sắp xếp lại)</h3>
+      <ul>
+        <li><strong>Tái cấu trúc luồng xác nhận</strong>: Thay vì <em>Khách yêu cầu $\rightarrow$ Lễ tân/PT duyệt
+            $\rightarrow$ Khách nhận lịch</em>, chuyển thành <em>Khách chọn slot $\rightarrow$ Hệ thống tự động kiểm tra
+            & khóa slot ngay lập tức $\rightarrow$ Phát thông báo cho PT chuẩn bị</em>.</li>
+        <li><strong>Chủ động từ phía Khách hàng</strong>: Chuyển quyền chủ động chọn lịch hoàn toàn về phía Hội viên
+          thay vì phụ thuộc vào lịch xếp của PT.</li>
+      </ul>
+
+      <h3>2.4. S - Simplify (Đơn giản hóa)</h3>
+      <ul>
+        <li><strong>Tối giản thao tác người dùng</strong>: Khách chỉ cần 3 cú nhấp (Tap chọn PT $\rightarrow$ Tap chọn
+          Khung giờ $\rightarrow$ Tap Bấm Đặt lịch).</li>
+        <li><strong>Đơn giản hóa quy trình Hủy/Đổi lịch</strong>: Khách tự bấm Hủy lịch trên App trước SLA quy định (2
+          tiếng). Hệ thống tự động hoàn lại số buổi tập vào tài khoản mà không cần gọi điện xin phép.</li>
+      </ul>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>3. MÔ TẢ CÁC LANE (SWIMLANES) TRONG QUY TRÌNH TO-BE</h2>
+      <p>Quy trình được chia làm <strong>4 Lanes</strong> tương ứng với 4 nhóm tác nhân/hệ thống tham gia:</p>
+      <ol>
+        <li><strong>Lane 1: Hội viên (Member / Customer)</strong>
+          <br>Tác nhân khởi tạo yêu cầu đặt lịch, chọn PT, chọn khung giờ tập và nhận thông báo kết quả.
+        </li>
+        <li><strong>Lane 2: Zalo Mini App (Frontend Interface)</strong>
+          <br>Giao diện ứng dụng phía người dùng. Hiển thị danh sách PT, lịch tập trống, xử lý gửi request và hiển thị
+          thông báo/Mã QR cho hội viên.
+        </li>
+        <li><strong>Lane 3: Hệ thống Backend API & Database Engine (SaaS Core)</strong>
+          <br>Trái tim xử lý logic nghiệp vụ: Kiểm tra thời hạn gói tập, kiểm tra số dư buổi tập, thực hiện khóa giao
+          dịch (Database Lock) chống Double-booking và cập nhật cơ sở dữ liệu.
+        </li>
+        <li><strong>Lane 4: Personal Trainer (PT) & Hệ thống Thông báo (Notification Engine)</strong>
+          <br>Tiếp nhận lịch dạy mới, tự động gửi tin nhắn nhắc nhở (ZNS / App Push) cho PT và Hội viên trước giờ tập 2
+          tiếng.
+        </li>
+      </ol>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>4. MA TRẬN MÔ TẢ CHI TIẾT INPUT - PROCESS - OUTPUT (IPO MATRIX)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Mã bước</th>
+            <th>Tên bước / Hành động</th>
+            <th>Lane thực hiện</th>
+            <th>Input (Đầu vào)</th>
+            <th>Process (Xử lý nghiệp vụ)</th>
+            <th>Output (Đầu ra)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ST-01</strong></td>
+            <td>Chọn PT & Yêu cầu xem lịch</td>
+            <td>Hội viên</td>
+            <td>ID Hội viên, ID PT chọn</td>
+            <td>Khách hàng chọn PT yêu thích. Hệ thống gửi request lấy danh sách khung giờ trống của PT theo ngày chọn.
+            </td>
+            <td>Màn hình danh sách slot trống (Real-time) của PT</td>
+          </tr>
+          <tr>
+            <td><strong>ST-02</strong></td>
+            <td>Chọn Khung giờ tập (Slot)</td>
+            <td>Hội viên</td>
+            <td>Ngày tập, Khung giờ chọn (VD: 18:00 - 19:00)</td>
+            <td>Khách chọn 1 khung giờ rảnh và nhấn nút "Đặt Lịch Tập". Frontend gửi gói tin Đặt lịch tới Backend.</td>
+            <td>Request <code>CreateBooking</code> gửi tới API</td>
+          </tr>
+          <tr>
+            <td><strong>GT-01</strong></td>
+            <td><strong>Gateway 1: Kiểm tra Gói tập PT</strong></td>
+            <td>Backend API</td>
+            <td>ID Hội viên, ID Gói PT</td>
+            <td>Kiểm tra Gói tập PT của hội viên còn hạn dùng không và số buổi còn lại <code>Session_Balance > 0</code>
+              hay không.</td>
+            <td><strong>Hợp lệ</strong>: Chuyển sang GT-02.<br><strong>Hết buổi/Hết hạn</strong>: Trả lỗi & gợi ý gia
+              hạn.</td>
+          </tr>
+          <tr>
+            <td><strong>GT-02</strong></td>
+            <td><strong>Gateway 2: Kiểm tra Double-booking</strong></td>
+            <td>Backend API</td>
+            <td>ID PT, Ngày, Khung giờ</td>
+            <td>Thực hiện <code>SELECT FOR UPDATE</code> khóa dòng dữ liệu slot trong CSDL để kiểm tra xem đã có ai đặt
+              chưa.</td>
+            <td><strong>Khả dụng</strong>: Khóa slot & tạo booking.<br><strong>Đã bị đặt</strong>: Trả thông báo trùng
+              lịch.</td>
+          </tr>
+          <tr>
+            <td><strong>ST-03</strong></td>
+            <td>Khóa Slot & Trừ lượt tập</td>
+            <td>Backend API</td>
+            <td>Booking Request Data</td>
+            <td>Ghi nhận đơn đặt lịch <code>Status = CONFIRMED</code>, trừ 01 buổi tập trong gói của Hội viên
+              (<code>Session_Balance = Session_Balance - 1</code>).</td>
+            <td>Booking ID & Chi tiết lịch hẹn thành công</td>
+          </tr>
+          <tr>
+            <td><strong>ST-04</strong></td>
+            <td>Gửi Thông báo & Cập nhật Lịch</td>
+            <td>Notification Engine</td>
+            <td>Booking ID, ID PT, ID Khách</td>
+            <td>Tự động gửi tin nhắn ZNS/Push cho PT & Hội viên; đẩy lịch hẹn vào Google Calendar/App Calendar của PT.
+            </td>
+            <td>Lịch hẹn xuất hiện trên Zalo Mini App & App PT</td>
+          </tr>
+          <tr>
+            <td><strong>ST-05</strong></td>
+            <td>Xử lý Hủy lịch <em>(Nếu có)</em></td>
+            <td>Hội viên & Backend</td>
+            <td>Booking ID, Thời gian hủy</td>
+            <td>Kiểm tra điều kiện Hủy trước giờ tập &ge; 2 tiếng (SLA). Nếu hợp lệ: Hoàn lại 1 buổi tập
+              (<code>Session_Balance + 1</code>), chuyển slot thành <code>AVAILABLE</code>.</td>
+            <td>Slot được giải phóng, hoàn lại 1 buổi tập</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>5. CƠ CHẾ XỬ LÝ TINH THUỐNG DOUBLE-BOOKING (CONCURRENCY CONTROL)</h2>
+
+      <h3>5.1. Bài toán Đặt trùng lịch (Double-booking Scenario)</h3>
+      <p><strong>Tình huống</strong>: Vào lúc 10:00:00.100, Hội viên A và Hội viên B cùng mở Zalo Mini App và bấm chọn
+        cùng một PT Nguyễn Văn A tại cùng một khung giờ <strong>18:00 - 19:00 ngày 15/09</strong>.</p>
+
+      <h3>5.2. Giải pháp Kỹ thuật & Luồng Xử lý Nghiệp vụ</h3>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          sequenceDiagram
+          autonumber
+          actor MemberA as Hội viên A
+          actor MemberB as Hội viên B
+          participant API as Backend Core API
+          participant DB as Database (Pessimistic Lock)
+
+          Note over MemberA, MemberB: Cùng bấm Đặt lịch PT lúc 10:00:00
+          MemberA->>API: 1. Request Booking (PT A, 18:00-19:00)
+          MemberB->>API: 2. Request Booking (PT A, 18:00-19:00)
+
+          critical Xử lý Giao dịch Song song (Concurrency)
+          API->>DB: 3. Lock Slot & Check (Transaction A - Đến trước 1ms)
+          DB-->>API: 4. Slot Free -> Lock Success
+          API->>DB: 5. Create Booking A & Deduct 1 Session
+          API-->>MemberA: 6. SUCCESS: Đặt lịch thành công!
+          option Giao dịch B đến sau
+          API->>DB: 7. Check Slot (Transaction B - Đến sau)
+          DB-->>API: 8. Slot Locked by Transaction A!
+          API-->>MemberB: 9. ERROR: Khung giờ đã được khách khác đặt!
+          end
+
+          Note over MemberB: Hệ thống gợi ý 3 khung giờ trống lân cận (17:00 hoặc 19:00)
+        </div>
+      </div>
+
+      <ol>
+        <li><strong>Cơ chế Khóa CSDL (Pessimistic Database Locking)</strong>:
+          <br>Khi Backend nhận được request từ Hội viên A, hệ thống kích hoạt câu lệnh
+          <code>SELECT ... FOR UPDATE</code> trên dòng bản ghi slot đó. Giao dịch của Hội viên A được ưu tiên xử lý
+          trước (do đến trước vài mili-giây). Slot được đổi trạng thái từ <code>AVAILABLE</code> $\rightarrow$
+          <code>BOOKED</code>.
+        </li>
+        <li><strong>Xử lý cho Hội viên B (Đến sau)</strong>:
+          <br>Giao dịch của Hội viên B bị từ chối do slot đã chuyển sang <code>BOOKED</code>. Backend lập tức trả về mã
+          lỗi <code>ERR_SLOT_DOUBLE_BOOKED</code> kèm thông báo thân thiện: <em>"Khung giờ 18:00 - 19:00 đã có khách
+            hàng khác đặt trước. Vui lòng chọn khung giờ khác!"</em>.
+        </li>
+        <li><strong>Cơ chế Gợi ý Tự động (Smart Re-routing)</strong>:
+          <br>Ngay khi Hội viên B bị báo lỗi trùng lịch, Zalo Mini App sẽ tự động truy vấn và hiển thị <strong>3 khung
+            giờ trống lân cận</strong> của cùng PT đó (ví dụ: 17:00 - 18:00 hoặc 19:00 - 20:00) để Hội viên B dễ dàng
+          chọn lại mà không phải thao tác tìm kiếm từ đầu.
+        </li>
+      </ol>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>6. SƠ ĐỒ SWIMLANE MERMAID (TO-BE PROCESS FLOW)</h2>
+      <p>Dưới đây là sơ đồ dòng quy trình Swimlane hoàn chỉnh cho tính năng Đặt lịch PT tự động:</p>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          flowchart TD
+          subgraph Lane1["LANE 1: HỘI VIÊN (MEMBER)"]
+          A1["1. Chọn PT yêu thích & Xem lịch trống"]
+          A2["2. Chọn Khung giờ (Slot) & Bấm 'Đặt Lịch'"]
+          A3["3a. Nhận Thông báo Đặt lịch Thành công"]
+          A4["3b. Nhận Báo lỗi & Chọn Khung giờ trống khác"]
+          end
+
+          subgraph Lane2["LANE 2: ZALO MINI APP (FRONTEND)"]
+          B1["Gửi Request Đặt lịch tới Backend API"]
+          B2["Hiển thị Màn hình Xác nhận & Mã QR Lịch hẹn"]
+          B3["Hiển thị Thông báo Trùng lịch / Hết số buổi"]
+          end
+
+          subgraph Lane3["LANE 3: BACKEND API & DATABASE (SAAS CORE)"]
+          C1{"Gateway 1: Gói PT còn hạn & Số buổi > 0?"}
+          C2{"Gateway 2: Kiểm tra Double-booking (Database Lock)"}
+          C3["Khóa Slot, Tạo Booking ID & Trừ 1 buổi tập"]
+          end
+
+          subgraph Lane4["LANE 4: PT & NOTIFICATION ENGINE"]
+          D1["Phát tin nhắn ZNS / Push Notification"]
+          D2["Đồng bộ Lịch dạy mới vào App của PT"]
+          end
+
+          %% Luồng kết nối (Flow Connections)
+          A1 --> A2
+          A2 --> B1
+          B1 --> C1
+
+          %% Kiểm tra Gateway 1
+          C1 -- "Không (Hết hạn / Hết buổi)" --> B3
+          C1 -- "Hợp lệ (Số buổi > 0)" --> C2
+
+          %% Kiểm tra Gateway 2
+          C2 -- "Trùng lịch (Double-booked)" --> B3
+          B3 --> A4
+          A4 --> A2
+
+          C2 -- "Khả dụng (Slot Available)" --> C3
+          C3 --> B2
+          B2 --> A3
+
+          C3 --> D1
+          D1 --> D2
+        </div>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>7. QUY TRÌNH HỦY / ĐỔI LỊCH TỰ ĐỘNG (SUPPLEMENTARY FLOW)</h2>
+      <p>Để đảm bảo tính linh hoạt cho hội viên nhưng vẫn bảo vệ quyền lợi và thời gian của PT, quy trình Hủy lịch được
+        quy định như sau:</p>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          flowchart LR
+          Start["Hội viên bấm 'Hủy Lịch' trên App"] --> CheckSLA{"Thời gian Hủy trước giờ tập >= 2 tiếng?"}
+          CheckSLA -- "CÓ (Đúng SLA)" --> Refund["Hoàn 1 buổi tập vào Gói + Đổi Slot thành AVAILABLE"] --> NotifyOK["Gửi
+          thông báo Hủy thành công cho PT & Khách"]
+          CheckSLA -- "KHÔNG (Dưới 2 tiếng)" --> NoRefund["Không hoàn lại buổi tập (Tính 1 buổi dạy)" ] -->
+          NotifyFail["Gửi thông báo Hủy trễ cho PT & Khách"]
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Hủy hợp lệ (&ge; 2 tiếng)</strong>: Hệ thống tự động hoàn lại 01 buổi tập vào gói của hội viên, mở
+          lại slot trống trên hệ thống để khách hàng khác có thể đặt.</li>
+        <li><strong>Hủy trễ (&lt; 2 tiếng)</strong>: Hệ thống ghi nhận hủy nhưng <strong>không hoàn lại buổi
+            tập</strong> (buổi tập vẫn bị trừ để trả thù lao cho PT đã chờ sẵn).</li>
+      </ul>
+    </section>
+
+    <!-- ==================== TASK 4 ==================== -->
+    <section class="task-card" id="task4">
+      <h1 class="task-title">
+        <span class="task-badge">TASK 4</span>
+        TASK 4 – ĐỒNG BỘ PROCESS FLOW VÀ WIREFRAME
+      </h1>
+
+      <h2>1. KẾT NỐI VỚI QUY TRÌNH TO-BE (TASK 3 MAPPING)</h2>
+      <p>Màn hình <strong>"Chọn & Đặt lịch tập PT"</strong> (Screen ID: <code>SCR_PT_BOOKING_01</code>) là điểm tương
+        tác người dùng chính (User Interaction Point) ứng với bước <strong>ST-01</strong> và <strong>ST-02</strong>
+        trong sơ đồ Swimlane của Task 3.</p>
+      <ul>
+        <li><strong>Tác nhân sử dụng</strong>: Hội viên (Member).</li>
+        <li><strong>Nền tảng hiển thị</strong>: Zalo Mini App (Tỷ lệ khung hình Mobile 19.5:9, chuẩn iOS/Android).</li>
+        <li><strong>Mục tiêu màn hình</strong>: Giúp hội viên dễ dàng tra cứu lịch rảnh của PT, chọn khung giờ tập phù
+          hợp và kích hoạt luồng kiểm tra Gateway chốt lịch trong vòng 30 giây.</li>
+      </ul>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>2. KIẾN TRÚC THÔNG TIN (INFORMATION ARCHITECTURE - IA)</h2>
+      <p>Kiến trúc thông tin của màn hình <code>SCR_PT_BOOKING_01</code> được tổ chức theo cấp bậc thị giác (Visual
+        Hierarchy) từ trên xuống dưới:</p>
+
+      <div class="math-formula"
+        style="white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; line-height: 1.5;">
+        [Top Navigation Bar] (Back Button, Screen Title, Help Icon)
+        │
+        [Card Thông tin PT & Ví Buổi tập] (Tên PT, Chuyên môn, Rating, Số buổi PT còn lại)
+        │
+        [Thanh Chọn Ngày Tập - Date Picker] (Cuộn ngang 7 ngày tới: Thứ/Ngày)
+        │
+        [Lưới Chọn Khung Giờ - Time Slots Grid] (Sáng/Chiều/Tối, Trạng thái: Trống/Đã đặt/Đang chọn)
+        │
+        [Tóm tắt Lịch hẹn - Booking Summary] (Ngày tập, Giờ tập, Địa điểm phòng tập)
+        │
+        [Sticky Bottom Action Bar] (Nút CTA: "XÁC NHẬN ĐẶT LỊCH PT")
+      </div>
+
+      <h3>Chi tiết các khối dữ liệu:</h3>
+      <ol>
+        <li><strong>Header & Context</strong>: Nút Back (&larr;), Tiêu đề màn hình "Đặt Lịch Personal Trainer".</li>
+        <li><strong>Member & PT Summary Card</strong>:
+          <ul>
+            <li>Ảnh đại diện PT + Tên PT (dạng "PT Nguyễn Văn A").</li>
+            <li>Chuyên môn ("Cardio, Bodybuilding, Giảm mỡ").</li>
+            <li><strong>Badge Ví buổi tập</strong>: "Gói PT 1-1 (Còn 08 buổi)".</li>
+          </ul>
+        </li>
+        <li><strong>Date Selection Strip (Horizontal Scroll)</strong>:
+          <ul>
+            <li>Danh sách 7 ngày tiếp theo (Ví dụ: Th 2 (15/09), Th 3 (16/09), ...).</li>
+            <li>Trạng thái Active highlight ngày được chọn.</li>
+          </ul>
+        </li>
+        <li><strong>Time Slots Grid (Matrix theo ca tập)</strong>:
+          <ul>
+            <li>Ca Sáng (06:00 - 12:00), Ca Chiều (12:00 - 17:00), Ca Tối (17:00 - 21:00).</li>
+            <li>Các Slot hiển thị trạng thái bằng Màu sắc/Border:
+              <ul>
+                <li><strong>Available (Còn trống)</strong>: Nền trắng, viền xanh.</li>
+                <li><strong>Selected (Đang chọn)</strong>: Nền xanh lá/xanh dương, chữ trắng, icon tích (&check;).</li>
+                <li><strong>Booked / Disabled (Đã có người đặt)</strong>: Nền xám nhạt, gạch ngang, không thể click.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Sticky Bottom Bar</strong>:
+          <ul>
+            <li>Tóm tắt khung giờ đã chọn (Ví dụ: "18:00 - 19:00 | Thứ 2, 15/09").</li>
+            <li>Nút <strong>CTA chính (Primary Action Button)</strong>: "XÁC NHẬN ĐẶT LỊCH PT".</li>
+          </ul>
+        </li>
+      </ol>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>3. BỐ CỤC CHỨC NĂNG & MÔ PHỎNG WIREFRAME (MID-FIDELITY LAYOUT)</h2>
+
+      <h3>3.1. Bố cục Màn hình Chính (<code>SCR_PT_BOOKING_01</code> - Layout Wireframe)</h3>
+
+      <pre class="ascii-wireframe">
++---------------------------------------------------+
+|  <  Đặt Lịch Tập với PT                  (i)     |  <- Top Bar
++---------------------------------------------------+
+|  +---------------------------------------------+  |
+|  | [ (Avatar) ]  PT. NGUYỄN VĂN A              |  |
+|  |               Chuyên khoa: Bodybuilding     |  |
+|  |               [Ví: Còn 8/10 buổi tập]       |  |  <- PT & Balance Card
+|  +---------------------------------------------+  |
+|                                                   |
+|  CHỌN NGÀY TẬP                                    |
+|  +-----+  +-----+  +-----+  +-----+  +-----+      |
+|  | T2   |  | T3*  |  | T4   |  | T5   |  | T6   |      |  <- Horizontal
+|  | 15/9 |  | 16/9 |  | 17/9 |  | 18/9 |  | 19/9 |      |     Date Strip
+|  +-----+  +-----+  +-----+  +-----+  +-----+      |
+|  (Selected)                                       |
+|                                                   |
+|  CHỌN KHUNG GIỜ TẬP (Ngày 15/09/2026)             |
+|                                                   |
+|  Ca Sáng (06:00 - 12:00)                          |
+|  +--------------+ +--------------+                |
+|  | 07:00 - 08:00| | 08:00 - 09:00|                |
+|  | [  Trống  ]  | | [  Trống  ]  |                |
+|  +--------------+ +--------------+                |
+|                                                   |
+|  Ca Tối (17:00 - 21:00)                           |
+|  +--------------+ +--------------+                |
+|  | 17:00 - 18:00| | 18:00 - 19:00|                |
+|  | [  Đã Đặt ]  | | [✓Đang Chọn]|                |  <- Time Slots Grid
+|  +--------------+ +--------------+                |
+|  (Disabled)       (Active Selection)              |
+|  +--------------+ +--------------+                |
+|  | 19:00 - 20:00| | 20:00 - 21:00|                |
+|  | [  Trống  ]  | | [  Trống  ]  |                |
+|  +--------------+ +--------------+                |
+|                                                   |
+|---------------------------------------------------|
+| Tóm tắt: 18:00 - 19:00 | Thứ 2, 15/09/2026        |
+| +-----------------------------------------------+ |
+| |        XÁC NHẬN ĐẶT LỊCH PT (CTA)             | |  <- Sticky CTA Bar
+| +-----------------------------------------------+ |
++---------------------------------------------------+
+      </pre>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>4. LUỒNG ĐIỀU HƯỚNG (NAVIGATION & TRANSITION FLOW)</h2>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          flowchart LR
+          SCR_LIST["Màn hình Danh sách PT"] -->|Chọn PT| SCR_BOOKING["Màn hình Chọn Lịch PT (SCR_PT_BOOKING_01)"]
+          SCR_BOOKING -->|Bấm Back '<'| SCR_LIST SCR_BOOKING -->|Click Nút CTA| GATEWAY{"Gateway Kiểm tra"}
+
+            GATEWAY -- "Gói hết hạn / Hết buổi" --> MODAL_EXPIRED["Modal: Gói tập hết hạn -> Cần mua thêm"]
+            GATEWAY -- "Trùng lịch (Double-booking)" --> MODAL_CONFLICT["Modal: Lịch vừa bị trùng -> Gợi ý slot lân
+            cận"]
+            GATEWAY -- "Hợp lệ & Còn slot" --> MODAL_SUCCESS["Màn hình Đặt Lịch Thành Công + Mã QR"]
+
+            MODAL_EXPIRED -->|Bấm Mua Gói| SCR_PACKAGES["Màn hình Mua Gói tập"]
+            MODAL_CONFLICT -->|Chọn Slot gợi ý| SCR_BOOKING
+            MODAL_SUCCESS -->|Bấm 'Về Trang chủ'| SCR_HOME["Trang chủ Zalo Mini App"]
+        </div>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>5. NÚT CTA VÀ CÁC TRẠNG THÁI HIỂN THỊ (CTA STATES & BEHAVIOR)</h2>
+      <p>Nút CTA chính <strong>"XÁC NHẬN ĐẶT LỊCH PT"</strong> có 4 trạng thái hoạt động dựa trên logic nghiệp vụ:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Trạng thái CTA</th>
+            <th>Điều kiện kích hoạt</th>
+            <th>Giao diện thị giác (Visual UI)</th>
+            <th>Hành vi khi click</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Disabled</strong></td>
+            <td>Khách chưa chọn Khung giờ (Slot) nào.</td>
+            <td>Nền xám nhạt (<code>#E0E0E0</code>), chữ xám xẫm, mờ 50%.</td>
+            <td>Không có phản ứng (Non-clickable).</td>
+          </tr>
+          <tr>
+            <td><strong>2. Enabled (Ready)</strong></td>
+            <td>Khách đã chọn 1 Khung giờ khả dụng.</td>
+            <td>Nền Xanh lá/Xanh dương FitLife (<code>#005AEE</code>), chữ trắng nổi bật.</td>
+            <td>Kích hoạt luồng kiểm tra Gateway (Kiểm tra gói tập & Double-booking).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Loading / Processing</strong></td>
+            <td>Sau khi khách bấm nút, hệ thống đang gửi request API kiểm tra CSDL.</td>
+            <td>Nền xanh mờ, icon Vòng xoay (Spinner) + Chữ <em>"Đang khóa slot..."</em>.</td>
+            <td>Disable chống click đúp (Prevent Double-click).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Success Feedback</strong></td>
+            <td>Đặt lịch thành công.</td>
+            <td>Chuyển sang Nền Xanh lá cây (<code>#2E7D32</code>) + Icon tích &check;.</td>
+            <td>Tự động chuyển hướng sang màn hình Xác nhận đơn đặt.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>6. LOGIC XỬ LÝ GATEWAY KHI KHÁCH NHẤN NÚT CTA</h2>
+      <p>Khi hội viên nhấn nút <strong>"XÁC NHẬN ĐẶT LỊCH PT"</strong>, ứng dụng không đặt lịch ngay mà kích hoạt chuỗi
+        Gateway kiểm tra theo thứ tự ưu tiên:</p>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+          flowchart TD
+          Start["Hội viên nhấn nút 'XÁC NHẬN ĐẶT LỊCH PT'"] --> CheckSlot{"Khách đã chọn Slot chưa?"}
+
+          CheckSlot -- "CHƯA" --> ErrSlot["Hiển thị Toast: 'Vui lòng chọn khung giờ tập!'"]
+          CheckSlot -- "ĐÃ CHỌN" --> CheckPackage{"Gateway 1: Gói tập PT còn hạn & Số buổi > 0?"}
+
+          CheckPackage -- "KHÔNG (Hết buổi/Hết hạn)" --> ModalExpired["Hiển thị Pop-up Modal: 'Gói tập đã hết hạn / Hết
+          số buổi'\nButton: 'MUA THÊM GÓI TẬP'"]
+
+          CheckPackage -- "CÓ (Hợp lệ)" --> LockDB{"Gateway 2: DB Lock Check Double-booking"}
+
+          LockDB -- "BỊ TRÙNG (Đã có người đặt)" --> ModalConflict["Hiển thị Pop-up Modal: 'Khung giờ vừa bị người khác
+          đặt'\nHiển thị 3 Slot lân cận gợi ý"]
+
+          LockDB -- "THÀNH CÔNG (Slot Free)" --> ProcessBooking["Deduct 1 Session -> Save DB -> Trigger ZNS
+          Notification"] --> ShowSuccess["Hiển thị Màn hình Đặt thành công (Mã QR)"]
+        </div>
+      </div>
+
+      <hr style="margin: 32px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+      <h2>7. XỬ LÝ TRƯỜNG HỢP LỊCH VỪA BỊ NGƯỜI KHÁC ĐẶT (DOUBLE-BOOKING EXCEPTION UI)</h2>
+
+      <h3>7.1. Kịch bản Ngoại lệ (Exception Scenario)</h3>
+      <p>Hội viên chọn khung giờ <strong>18:00 - 19:00 ngày 15/09</strong>. Trong lúc hội viên phân vân 10 giây trước
+        khi bấm nút CTA, một hội viên khác đã nhanh tay bấm đặt trước 1 giây. Khi hội viên bấm nút CTA, Gateway 2 trả về
+        mã lỗi <code>ERR_SLOT_DOUBLE_BOOKED</code>.</p>
+
+      <h3>7.2. Thiết kế Pop-up Modal Báo Lỗi Trùng Lịch (<code>MODAL_DOUBLE_BOOKING_01</code>)</h3>
+
+      <pre class="ascii-wireframe">
++---------------------------------------------------+
+|                                                   |
+|   +-------------------------------------------+   |
+|   |  [ ! ] RẤT TIẾC! LỊCH VỪA BỊ ĐẶT          |   |
+|   |                                           |   |
+|   |  Khung giờ 18:00 - 19:00 (15/09) vừa được  |   |
+|   |  khách hàng khác đặt trước ít giây.       |   |
+|   |                                           |   |
+|   |  GỢI Ý KHUNG GIỜ TRỐNG KHÁC CỦA PT:       |   |
+|   |                                           |   |
+|   |  +-------------------------------------+  |   |
+|   |  | (o) 17:00 - 18:00 (Cùng ngày 15/09) |  |   |  <- Smart Suggestions
+|   |  +-------------------------------------+  |   |
+|   |  | ( ) 19:00 - 20:00 (Cùng ngày 15/09) |  |   |
+|   |  +-------------------------------------+  |   |
+|   |                                           |   |
+|   |  +-------------------------------------+  |   |
+|   |  |    ĐẶT LỊCH KHUNG GIỜ GỢI Ý (CTA)   |  |   |  <- Quick Action CTA
+|   |  +-------------------------------------+  |   |
+|   |                                           |   |
+|   |         [ Chọn ngày khác ]                |   |
+|   +-------------------------------------------+   |
+|                                                   |
++---------------------------------------------------+
+      </pre>
+
+      <h3>7.3. Đặc tả Trải nghiệm Người dùng (UX Features for Conflict Handling):</h3>
+      <ol>
+        <li><strong>Không đẩy khách ra ngoài</strong>: Giữ nguyên màn hình đặt lịch, chỉ đè Pop-up Modal lên trên để
+          khách không phải thao tác lại từ đầu.</li>
+        <li><strong>Gợi ý thông minh (Smart Recommendation)</strong>: Tự động quét và đề xuất <strong>02 khung giờ trống
+            lân cận nhất</strong> của chính PT đó trong ngày.</li>
+        <li><strong>Thao tác 1 chạm (Single-tap Rebooking)</strong>: Khách chỉ cần tích chọn 1 trong các khung giờ gợi ý
+          và bấm <em>"ĐẶT LỊCH KHUNG GIỜ GỢI Ý"</em>, hệ thống lập tức thực hiện lại lệnh đặt lịch mà không cần load lại
+          trang.</li>
+      </ol>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Business Analyst Assignment - FitLife Fitness Transformation Project. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>
